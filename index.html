@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonard Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(135deg,#00c6ff,#0072ff,#7f00ff,#00f2fe,#00c6ff);
+    background-size:500% 500%;
+    animation:bendFlow 12s ease infinite;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle,#ffffff55 1px,transparent 1px),
+    radial-gradient(circle,#7ef9ff66 1px,transparent 1px);
+    background-size:120px 120px,180px 180px;
+    animation:starsMove 25s linear infinite;
+    z-index:-1;
+}
+
+@keyframes bendFlow{
+0%{background-position:0% 50%;}
+25%{background-position:50% 100%;}
+50%{background-position:100% 50%;}
+75%{background-position:50% 0%;}
+100%{background-position:0% 50%;}
+}
+
+@keyframes starsMove{
+0%{transform:translateY(0);}
+100%{transform:translateY(-200px);}
+}
+
+nav{
+    width:100%;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,.30);
+    backdrop-filter:blur(10px);
+    z-index:999;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#7ef9ff;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+    font-size:18px;
+}
+
+nav a:hover{
+    color:#7ef9ff;
+}
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:120px 70px 50px;
+    gap:40px;
+}
+
+.hero-text h1{
+    font-size:72px;
+    margin-bottom:20px;
+}
+
+.slide-text{
+    display:block;
+    background:linear-gradient(90deg,#7ef9ff,#ffffff,#ffd166);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:textLoop 4s infinite;
+}
+
+.slide-text:nth-child(2){
+    animation-delay:1s;
+}
+
+@keyframes textLoop{
+0%{opacity:0;transform:translateX(-80px);}
+30%{opacity:1;transform:translateX(0);}
+70%{opacity:1;}
+100%{opacity:0;transform:translateX(80px);}
+}
+
+.hero-text p{
+    font-size:22px;
+    line-height:1.6;
+    max-width:650px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 30px;
+    border:2px solid #7ef9ff;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+}
+
+.btn:hover{
+    box-shadow:0 0 20px #7ef9ff;
+}
+
+.photo{
+    width:330px;
+    height:330px;
+    border-radius:50%;
+    overflow:hidden;
+    border:6px solid #fff;
+    background:#fff;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.name{
+    text-align:center;
+    margin-top:20px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.page{
+    min-height:100vh;
+    padding:140px 70px 60px;
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+.title{
+    text-align:center;
+    font-size:48px;
+    margin-bottom:35px;
+    color:#7ef9ff;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,.10);
+    padding:28px;
+    border-radius:25px;
+}
+
+.card:hover{
+    box-shadow:0 0 20px #7ef9ff;
+}
+
+.card h3{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+.card p{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.project-images{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:18px;
+}
+
+.project-images img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.single-image{
+    grid-template-columns:1fr;
+}
+
+.single-image img{
+    height:180px;
+}
+
+.video-btn{
+    display:inline-block;
+    margin-top:18px;
+    padding:12px 22px;
+    background:#7ef9ff;
+    color:#000;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* CONTACT */
+.contact-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+}
+
+.contact-info{
+    padding:45px;
+    font-size:22px;
+    line-height:2;
+}
+
+.contact-box{
+    background:rgba(0,0,0,.25);
+    padding:35px;
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+}
+
+.contact-box form{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.contact-box input,
+.contact-box textarea{
+    width:100%;
+    padding:22px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:#666;
+    color:white;
+    font-size:22px;
+}
+
+.contact-box input::placeholder,
+.contact-box textarea::placeholder{
+    color:#bbb;
+}
+
+.contact-box button{
+    width:180px;
+    padding:18px;
+    border:none;
+    border-radius:40px;
+    background:#4da6ff;
+    color:black;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px #4da6ff;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:rgba(0,0,0,.25);
+}
+
+@media(max-width:900px){
+
+nav{
+    padding:20px;
+    flex-direction:column;
+    gap:15px;
+}
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+    padding:140px 20px 40px;
+}
+
+.hero-text h1{
+    font-size:50px;
+}
+
+.page{
+    padding:140px 20px 40px;
+}
+
+.project-images{
+    grid-template-columns:1fr;
+}
+
+.photo{
+    width:250px;
+    height:250px;
+}
+
+.contact-wrapper{
+    grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">Jonard Portfolio</div>
+
+<ul>
+<li><a onclick="showPage('home')">Home</a></li>
+<li><a onclick="showPage('about')">About</a></li>
+<li><a onclick="showPage('skills')">Skills</a></li>
+<li><a onclick="showPage('projects')">Projects</a></li>
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+<h1>
+<span class="slide-text">COMTECH</span>
+<span class="slide-text">STUDENT</span>
+</h1>
+
+<p>
+I am Jonard Rhey M. Barsalote from Poblacion Occidental,
+Consolacion Cebu. A passionate student improving in web design,
+coding, and technology.
+</p>
+
+<a class="btn" onclick="showPage('contact')">Hire Me</a>
+</div>
+
+<div>
+<div class="photo">
+<img src="yourphoto.jpg">
+</div>
+<div class="name">Jonard Rhey M. Barsalote</div>
+</div>
+
+</section>
+
+<section class="page" id="about">
+<h2 class="title">About Me</h2>
+<div class="grid">
+<div class="card">
+<h3>Who I Am</h3>
+<p>I am hardworking, motivated, and eager to grow every day.</p>
+</div>
+
+<div class="card">
+<h3>Education</h3>
+<p>Currently studying BIT-CT at CTU Main Campus.</p>
+</div>
+
+<div class="card">
+<h3>Goal</h3>
+<p>To finish college and become a professional in IT Industry.</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="skills">
+<h2 class="title">My Skills</h2>
+<div class="grid">
+<div class="card">
+<h3>Web Design</h3>
+<p>HTML, CSS, JavaScript</p>
+</div>
+
+<div class="card">
+<h3>Soft Skills</h3>
+<p>Teamwork, Communication</p>
+</div>
+
+<div class="card">
+<h3>Networking</h3>
+<p>LAN Setup, Crimping, Troubleshooting</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="projects">
+<h2 class="title">My Projects</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Local Area Network</h3>
+<p>Its our first semester project under Networking Subject.</p>
+
+<div class="project-images">
+<img src="lan1.jpg">
+<img src="lan2.jpg">
+</div>
+</div>
+
+<div class="card">
+<h3>Crimping</h3>
+<p>Crimping a LAN cable is attaching RJ45 connectors.</p>
+<a href="#" class="video-btn">▶ Watch Crimping Video</a>
+</div>
+
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Responsive personal website using HTML, CSS and JavaScript.</p>
+
+<div class="project-images single-image">
+<img src="web1.jpg">
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="page" id="contact">
+<h2 class="title">Contact Me</h2>
+
+<div class="contact-wrapper">
+
+<div class="card contact-info">
+<p><b>Name:</b> Jonard Rhey M. Barsalote</p>
+<p><b>Gmail:</b> jonardbarsalote13@gmail.com</p>
+<p><b>Phone:</b> 09068894350</p>
+<p><b>Address:</b>Poblacion Occidental Consolacion Cebu</p>
+</div>
+
+<div class="contact-box">
+
+<form action="https://formsubmit.co/jonardbarsalote13@gmail.com" method="POST">
+
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="thankyou.html">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="email" name="email" placeholder="Your Email" required>
+
+<textarea name="message" rows="8" placeholder="Your Message" required></textarea>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+</div>
+</section>
+
+<footer>
+© 2026 Jonard Rhey M. Barsalote
+</footer>
+
+<script>
+function showPage(page){
+
+document.getElementById("home").style.display="flex";
+
+let pages=document.querySelectorAll(".page");
+pages.forEach(item=>item.classList.remove("active"));
+
+if(page==="home"){
+document.getElementById("home").style.display="flex";
+}else{
+document.getElementById("home").style.display="none";
+document.getElementById(page).classList.add("active");
+window.scrollTo(0,0);
+}
+}
+</script>
+
+</body>
+</html>
